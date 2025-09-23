@@ -10,6 +10,8 @@ import { ResumenRegional } from '../../core/models/resumen-regional.model';
 export class TablaAdelantosComponent implements OnInit{
 
   adelantos: ResumenRegional[] = [];
+  sumComisionNueva: number = 0;
+  sumPenalizacion: number = 0;
 
   constructor(private http: HttpClient) {
     
@@ -23,6 +25,12 @@ export class TablaAdelantosComponent implements OnInit{
       next: (data) => {
         this.adelantos = data; // Asigna los datos a la variable 'productos'
         console.log('Datos recibidos:', data);
+
+        this.sumComisionNueva = data.map(x => x.comisionNueva)
+        .reduce((sum, current) => sum + current, 0);
+
+        this.sumPenalizacion = data.map(x => x.penalizacion)
+        .reduce((sum, current) => sum + current, 0);
       },
       error: (error) => {
         console.error('Error al obtener los datos:', error);
