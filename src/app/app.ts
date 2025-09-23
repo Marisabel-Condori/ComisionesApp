@@ -1,6 +1,6 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { initFlowbite } from 'flowbite';
-import { ResumenRegionalComponent } from './components/resumen-regional';
+import { ResumenRegionalComponent } from './features/resumen-regional/pages/resumen-regional';
 
 @Component({
   selector: 'app-root',

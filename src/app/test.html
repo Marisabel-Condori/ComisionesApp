@@ -6,6 +6,7 @@
         <h2 class="text-xl font-semibold text-gray-900 dark:text-white sm:text-2xl">Adelantos</h2>
       </div>
 
+      <div *ngFor="let item of resumen">
       <div class="mt-6 flow-root sm:mt-8">
         <div class="divide-y divide-gray-200 dark:divide-gray-700">
           <div class="flex flex-wrap items-center gap-y-4 py-6">
@@ -13,35 +14,68 @@
             <dl class="w-1/2 sm:w-1/4 lg:w-auto lg:flex-1">
               <dt class="text-base font-medium text-gray-500 dark:text-gray-400">Regional:</dt>
               <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">
-                <a href="#" class="hover:underline">ÑÑ[[B127364372</a>
+                <a href="#" class="hover:underline">{{ item.regional }}</a>
               </dd>
             </dl>
 
             <dl class="w-1/2 sm:w-1/4 lg:w-auto lg:flex-1">
               <dt class="text-base font-medium text-gray-500 dark:text-gray-400">Cantidad:</dt>
-              <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">20.12.2023</dd>
+              <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">{{ item.cantidad }}</dd>
             </dl>
 
             <dl class="w-1/2 sm:w-1/4 lg:w-auto lg:flex-1">
               <dt class="text-base font-medium text-gray-500 dark:text-gray-400">Monto:</dt>
-              <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">$4,756</dd>
+              <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">{{ item.monto | currency:'BOB ' }}</dd>
             </dl>
 
             <dl class="w-1/2 sm:w-1/4 lg:w-auto lg:flex-1">
               <dt class="text-base font-medium text-gray-500 dark:text-gray-400">Comision:</dt>
-              <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">$4,756</dd>
+              <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">{{ item.comisionNueva | currency:'BOB ' }}</dd>
             </dl>
             <dl class="w-1/2 sm:w-1/4 lg:w-auto lg:flex-1">
               <dt class="text-base font-medium text-gray-500 dark:text-gray-400">Penalizacion:</dt>
-              <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">$4,756</dd>
+              <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">{{ item.penalizacion | currency:'BOB ' }}</dd>
             </dl>
             
           </div>
-
         </div>
       </div>
+      </div>
 
-      
+
     </div>
   </div>
 </section>
+
+
+------------------------------------
+COMO TABLAAAAAAAAAAAAAAAAAAAAAAAAAAA
+
+<div class="p-6">
+  <h2 class="text-2xl font-bold mb-4 text-gray-800">Adelantos</h2>
+  <div class="overflow-x-auto">
+    <table class="min-w-full bg-white border border-gray-200 rounded-lg shadow">
+      <thead class="bg-gray-100">
+        <tr>
+          <th class="px-4 py-2 text-left text-sm font-semibold text-gray-700">Regional</th>
+          <th class="px-4 py-2 text-left text-sm font-semibold text-gray-700">Cantidad</th>
+          <th class="px-4 py-2 text-left text-sm font-semibold text-gray-700">Monto</th>
+          <th class="px-4 py-2 text-left text-sm font-semibold text-gray-700">Comisión Nueva</th>
+          <th class="px-4 py-2 text-left text-sm font-semibold text-gray-700">Penalización</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of resumen" class="border-t">
+          <td class="px-4 py-2 text-sm text-gray-600">{{ item.regional }}</td>
+          <td class="px-4 py-2 text-sm text-gray-600">{{ item.cantidad }}</td>
+          <td class="px-4 py-2 text-sm text-gray-600">{{ item.monto | currency:'BOB ' }}</td>
+          <td class="px-4 py-2 text-sm text-gray-600">{{ item.comisionNueva | currency:'BOB ' }}</td>
+          <td class="px-4 py-2 text-sm text-gray-600">{{ item.penalizacion | currency:'BOB ' }}</td>
+        </tr>
+      </tbody>
+
+      <td class="px-4 py-2 text-sm text-gray-600">{{ totalComisionNueva | currency:'BOB ' }}</td>
+      <td class="px-4 py-2 text-sm text-gray-600">{{ totalPenalizacion | currency:'BOB ' }}</td>
+    </table>
+  </div>
+</div>

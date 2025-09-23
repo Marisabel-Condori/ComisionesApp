@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environments';
 
 @Injectable({ providedIn: 'root' })
-export class ComisionesService {
+export class ResumenRegionalService {
   private baseUrl = environment.apiUrl
 
   constructor(private http: HttpClient) {}
@@ -15,7 +15,7 @@ export class ComisionesService {
     return this.http.get<ResumenRegional[]>(`${this.baseUrl}/listaAdelanto`);
   }
 
-  getDetalle(): Observable<DetalleGestor[]> {
+  /*getDetalle(): Observable<DetalleGestor[]> {
     return this.http.get<DetalleGestor[]>(`${this.baseUrl}/detalle`);
-  }
+  }*/
 }
