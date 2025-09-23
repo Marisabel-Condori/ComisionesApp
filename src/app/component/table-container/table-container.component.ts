@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
+import { TablaAdelantosComponent } from "../tabla-adelantos/tabla-adelantos.component";
 
 @Component({
   selector: 'app-table-container',
-  imports: [],
+  imports: [TablaAdelantosComponent],
   templateUrl: './table-container.component.html',
-  styleUrl: './table-container.component.css'
 })
 export class TableContainerComponent {
 
