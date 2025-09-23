@@ -1,0 +1,87 @@
+<section class="py-8 antialiased">
+    
+  <div class="flex flex-col mx-auto max-w-screen-xl px-4 2xl:px-0">
+
+    <!--Logo de empresa-->
+    <div class="flex justify-center sm:justify-start">
+      <img class="w-25 sm:w-50" src="/logo-entel.png" alt="Logo de la empresa Entel SA">
+    </div>
+      
+    <!-- Titulo de la tabla -->
+      <div class="gap-4">
+        <h2 class="flex justify-center text-4xl text-gray-900 dark:text-white sm:text-6xl">
+          Tabla de Adelantos
+        </h2>
+      </div>
+
+      <!--Informacion al mes correspondiente-->
+      <div class="m-1 gap-4">
+        <h2 class="flex justify-start text-base text-gray-900 dark:text-white">
+          Correspondiente al mes Junio de 2024:
+        </h2>
+      </div>
+
+        <!--Tarjetas de la tabla ADELANTOS-->
+        @for (item of adelantos; track $index) {
+
+          <div class="flex flex-wrap items-center gap-y-4 p-4 border-1 rounded-xl dark:border-white border-dark m-1">
+            <dl class="w-1/2 sm:w-1/4 lg:w-auto lg:flex-1">
+              <dt class="text-base font-medium text-gray-500 dark:text-gray-400">REGIONAL:</dt>
+              <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">{{item.regional}}</dd>
+            </dl>
+    
+            <dl class="w-1/2 sm:w-1/4 lg:w-auto lg:flex-1">
+              <dt class="text-base font-medium text-gray-500 dark:text-gray-400">CANTIDAD:</dt>
+              <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">{{item.cantidad}}</dd>
+            </dl>
+    
+            <dl class="w-1/2 sm:w-1/4 lg:w-auto lg:flex-1">
+              <dt class="text-base font-medium text-gray-500 dark:text-gray-400">MONTO:</dt>
+              <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">{{item.monto}}</dd>
+            </dl>
+    
+            <dl class="w-1/2 sm:w-1/4 lg:w-auto lg:flex-1">
+              <dt class="text-base font-medium text-gray-500 dark:text-gray-400">COM. NUEVA:</dt>
+              <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">{{item.comisionNueva}}</dd>
+            </dl>
+            
+            <dl class="w-1/2 sm:w-1/4 lg:w-auto lg:flex-1">
+              <dt class="text-base font-medium text-gray-500 dark:text-gray-400">PENALIZACION:</dt>
+              <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">{{item.penalizacion}}</dd>
+            </dl>
+          </div>
+        }
+    
+    <!--Titulo de la tabla-->
+    <div class="m-1 gap-4">
+      <h2 class="flex justify-start text-base text-gray-900 dark:text-white">
+        Sumatorias totales:
+      </h2>
+    </div>
+    
+    @if (adelantos.length > 0) {
+      <!--Tarjeta donde poner las sumatorias-->
+      <div class="flex flex-row gap-y-4 p-4 border-1 rounded-xl dark:border-white border-dark m-1 justify-around lg:justify-end">
+        <!--Sumatoria de Comisiones nuevas-->
+        <dl class="w-1/2 sm:w-1/4 lg:w-auto px-5">
+          <dt class="text-base font-medium text-gray-500 dark:text-gray-400">SUM. COM. NUEVA:</dt>
+          <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">4234756</dd>
+        </dl>
+        <!--Sumatoria de Penalizaciones-->
+        <dl class="w-1/2 sm:w-1/4 lg:w-auto px-5">
+          <dt class="text-base font-medium text-gray-500 dark:text-gray-400">SUM. PENALIZACION:</dt>
+          <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">4234756</dd>
+        </dl>
+      </div>
+      
+    } @else {
+      <div class="m-1 gap-4">
+        <h2 class="px-5 justify-start text-info text-gray-900 dark:text-white **italic**">
+          Espere un momento porfavor... ⏳
+        </h2>
+      </div>
+    }
+
+  </div>
+
+</section>

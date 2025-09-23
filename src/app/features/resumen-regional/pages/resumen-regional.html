@@ -6,40 +6,63 @@
         <h2 class="text-xl font-semibold text-gray-900 dark:text-white sm:text-2xl">Adelantos</h2>
       </div>
 
-      <div *ngFor="let item of resumen">
       <div class="mt-6 flow-root sm:mt-8">
         <div class="divide-y divide-gray-200 dark:divide-gray-700">
-          <div class="flex flex-wrap items-center gap-y-4 py-6">
-            
-            <dl class="w-1/2 sm:w-1/4 lg:w-auto lg:flex-1">
-              <dt class="text-base font-medium text-gray-500 dark:text-gray-400">Regional:</dt>
-              <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">
-                <a href="#" class="hover:underline">{{ item.regional }}</a>
-              </dd>
-            </dl>
+          <div *ngFor="let item of resumen">
+            <div class="flex flex-wrap items-center gap-y-4 py-6">
 
-            <dl class="w-1/2 sm:w-1/4 lg:w-auto lg:flex-1">
-              <dt class="text-base font-medium text-gray-500 dark:text-gray-400">Cantidad:</dt>
-              <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">{{ item.cantidad }}</dd>
-            </dl>
+              <dl class="w-1/2 sm:w-1/4 lg:w-auto lg:flex-1">
+                <dt class="text-base font-medium text-gray-500 dark:text-gray-400">Regional:</dt>
+                <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">
+                  <a href="#" class="hover:underline">{{ item.regional }}</a>
+                </dd>
+              </dl>
 
-            <dl class="w-1/2 sm:w-1/4 lg:w-auto lg:flex-1">
-              <dt class="text-base font-medium text-gray-500 dark:text-gray-400">Monto:</dt>
-              <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">{{ item.monto | currency:'BOB ' }}</dd>
-            </dl>
+              <dl class="w-1/2 sm:w-1/4 lg:w-auto lg:flex-1">
+                <dt class="text-base font-medium text-gray-500 dark:text-gray-400">Cantidad:</dt>
+                <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">{{ item.cantidad }}</dd>
+              </dl>
 
-            <dl class="w-1/2 sm:w-1/4 lg:w-auto lg:flex-1">
-              <dt class="text-base font-medium text-gray-500 dark:text-gray-400">Comision:</dt>
-              <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">{{ item.comisionNueva | currency:'BOB ' }}</dd>
-            </dl>
-            <dl class="w-1/2 sm:w-1/4 lg:w-auto lg:flex-1">
-              <dt class="text-base font-medium text-gray-500 dark:text-gray-400">Penalizacion:</dt>
-              <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">{{ item.penalizacion | currency:'BOB ' }}</dd>
-            </dl>
-            
+              <dl class="w-1/2 sm:w-1/4 lg:w-auto lg:flex-1">
+                <dt class="text-base font-medium text-gray-500 dark:text-gray-400">Monto:</dt>
+                <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">{{ item.monto | currency:'BOB '
+                  }}</dd>
+              </dl>
+
+              <dl class="w-1/2 sm:w-1/4 lg:w-auto lg:flex-1">
+                <dt class="text-base font-medium text-gray-500 dark:text-gray-400">Comision:</dt>
+                <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">{{ item.comisionNueva |
+                  currency:'BOB ' }}</dd>
+              </dl>
+              <dl class="w-1/2 sm:w-1/4 lg:w-auto lg:flex-1">
+                <dt class="text-base font-medium text-gray-500 dark:text-gray-400">Penalizacion:</dt>
+                <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">{{ item.penalizacion |
+                  currency:'BOB ' }}</dd>
+              </dl>
+              
+              
+            </div>
           </div>
+          
+          <div class="w-full flex justify-end py-6">
+            <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6 text-right">
+              <dl>
+                <dt class="text-base font-medium text-gray-500 dark:text-gray-400">Total Comision:</dt>
+                <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">
+                  {{ totalComisionNueva | currency:'BOB ' }}
+                </dd>
+              </dl>
+              <dl>
+                <dt class="text-base font-medium text-gray-500 dark:text-gray-400">Total Penalizacion:</dt>
+                <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">
+                  {{ totalPenalizacion | currency:'BOB ' }}
+                </dd>
+              </dl>
+            </div>
+          </div>
+
+          
         </div>
-      </div>
       </div>
 
 
