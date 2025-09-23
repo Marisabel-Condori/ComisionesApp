@@ -14,42 +14,47 @@
         </h2>
       </div>
 
+      <!--Informacion al mes correspondiente-->
       <div class="gap-4">
         <h2 class="flex justify-start text-base text-gray-900 dark:text-white">
           Correspondiente al mes Junio de 2024
         </h2>
       </div>
 
-      <!--Tarjeta de la tabla ADELANTOS-->
+      <!--Tarjetas de la tabla ADELANTOS-->
+    @for (item of adelantos; track $index) {
+
       <div class="flex flex-wrap items-center gap-y-4 py-6">
         <dl class="w-1/2 sm:w-1/4 lg:w-auto lg:flex-1">
-          <dt class="text-base font-medium text-gray-500 dark:text-gray-400">Order ID:</dt>
-          <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">
-            <a href="#" class="hover:underline">#FWB127364372</a>
-          </dd>
+          <dt class="text-base font-medium text-gray-500 dark:text-gray-400">REGIONAL:</dt>
+          <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">{{item.regional}}</dd>
         </dl>
 
         <dl class="w-1/2 sm:w-1/4 lg:w-auto lg:flex-1">
-          <dt class="text-base font-medium text-gray-500 dark:text-gray-400">Date:</dt>
-          <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">20.12.2023</dd>
+          <dt class="text-base font-medium text-gray-500 dark:text-gray-400">CANTIDAD:</dt>
+          <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">{{item.cantidad}}</dd>
         </dl>
 
         <dl class="w-1/2 sm:w-1/4 lg:w-auto lg:flex-1">
-          <dt class="text-base font-medium text-gray-500 dark:text-gray-400">Price:</dt>
-          <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">$4,756</dd>
+          <dt class="text-base font-medium text-gray-500 dark:text-gray-400">MONTO:</dt>
+          <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">{{item.monto}}</dd>
         </dl>
 
         <dl class="w-1/2 sm:w-1/4 lg:w-auto lg:flex-1">
-          <dt class="text-base font-medium text-gray-500 dark:text-gray-400">Status:</dt>
-          <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">$4,756</dd>
+          <dt class="text-base font-medium text-gray-500 dark:text-gray-400">COM. NUEVA:</dt>
+          <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">{{item.comisionNueva}}</dd>
         </dl>
         
         <dl class="w-1/2 sm:w-1/4 lg:w-auto lg:flex-1">
-          <dt class="text-base font-medium text-gray-500 dark:text-gray-400">otro campo:</dt>
-          <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">$4,756</dd>
+          <dt class="text-base font-medium text-gray-500 dark:text-gray-400">PENALIZACION:</dt>
+          <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">{{item.penalizacion}}</dd>
         </dl>
       </div>
+
+    }
+
       
+
       <!--Tarjeta donde poner las sumatorias-->
       <div class="flex flex-wrap items-center gap-y-4 py-6">
         <dl class="w-1/2 sm:w-1/4 lg:w-auto lg:flex-1">
@@ -71,12 +76,12 @@
 
         <!--Sumatoria de Comisiones nuevas-->
         <dl class="w-1/2 sm:w-1/4 lg:w-auto lg:flex-1">
-          <dt class="text-base font-medium text-gray-500 dark:text-gray-400">Sum. Comision nueva</dt>
+          <dt class="text-base font-medium text-gray-500 dark:text-gray-400">SUM. COM. NUEVA:</dt>
           <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">4234756</dd>
         </dl>
         <!--Sumatoria de Penalizaciones-->
         <dl class="w-1/2 sm:w-1/4 lg:w-auto lg:flex-1">
-          <dt class="text-base font-medium text-gray-500 dark:text-gray-400">Sum. Penalizacion</dt>
+          <dt class="text-base font-medium text-gray-500 dark:text-gray-400">SUM. PENALIZACION:</dt>
           <dd class="mt-1.5 text-base font-semibold text-gray-900 dark:text-white">4234756</dd>
         </dl>
       </div>
